@@ -1,0 +1,1225 @@
+/* ==========================================================================
+   Porishee's Farewell Scrapbook — Tactile Scrapbook, Music, Dance & Cinema CSS
+   ========================================================================== */
+
+:root {
+  --paper-bg: #fbf5e9;
+  --paper-card: #fffdf8;
+  --paper-kraft: #f2e4ca;
+  --ink: #1e1b18;
+  --ink-soft: #595047;
+  --alta-red: #c83e2b;
+  --marigold: #d99b26;
+  --indigo-film: #2c3e73;
+  --sage: #3d7a63;
+  --tape: rgba(236, 205, 134, 0.72);
+  --border-ink: 2.5px solid #1e1b18;
+  --shadow-card: 4px 5px 0px rgba(30, 27, 24, 0.16);
+  --shadow-sticker: 0 4px 8px rgba(30, 27, 24, 0.18);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(rgba(30, 27, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 27, 24, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+/* Decorative Top Filmstrip & Piano Border */
+.film-piano-trim {
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1e1b18 0px,
+    #1e1b18 18px,
+    #fbf5e9 18px,
+    #fbf5e9 26px
+  );
+  border-bottom: 2.5px solid var(--ink);
+}
+
+/* Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 245, 233, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(30, 27, 24, 0.14);
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-stamp {
+  background: var(--alta-red);
+  color: #fffdf8;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-kraft);
+}
+
+.mode-pill.is-sheets {
+  background: #d8efe2;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-card);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 2.5px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 4px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1.5px 0 var(--ink);
+}
+
+.btn-primary {
+  background: var(--alta-red);
+  color: #fffdf8;
+}
+
+.btn-gold {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.btn-indigo {
+  background: var(--indigo-film);
+  color: #fffdf8;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+/* Main Container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 110px;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 6px 7px 0 var(--ink);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.hero.hero-minimal {
+  text-align: center;
+  padding: 26px 24px;
+}
+
+.hero.hero-minimal .hero-lead {
+  margin: 0 auto;
+}
+
+.hero-sticker-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hero-sticker {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  filter: drop-shadow(0 3px 5px rgba(30, 27, 24, 0.16));
+  transition: transform 0.16s ease;
+}
+
+.hero-sticker:nth-child(odd) {
+  transform: rotate(-5deg);
+}
+
+.hero-sticker:nth-child(even) {
+  transform: rotate(4deg);
+}
+
+.hero-sticker:hover {
+  transform: scale(1.12) rotate(0deg);
+}
+
+.hero-sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 92px;
+  height: 24px;
+  background: var(--tape);
+  border: 1px dashed rgba(30, 27, 24, 0.2);
+}
+
+.hero::before {
+  top: 10px;
+  left: -22px;
+  transform: rotate(-32deg);
+}
+
+.hero::after {
+  bottom: 10px;
+  right: -22px;
+  transform: rotate(-32deg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--paper-kraft);
+  border: 1.5px solid var(--ink);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  margin: 0 0 12px;
+}
+
+.hero h1 .highlight {
+  color: var(--alta-red);
+  font-style: italic;
+}
+
+.hero-lead {
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+  margin: 0 0 20px;
+  max-width: 58ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Interactive Mascot Trio Showcase */
+.trio-stage {
+  background: var(--paper-kraft);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 rgba(30, 27, 24, 0.14);
+}
+
+.trio-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.trio-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.trio-buddy-btn {
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 6px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.trio-buddy-btn:hover {
+  transform: translateY(-4px) rotate(-2deg);
+  background: #fff7df;
+}
+
+.trio-buddy-btn svg {
+  width: 62px;
+  height: 62px;
+}
+
+.trio-buddy-btn span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.trio-buddy-btn small {
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+}
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.section-head p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+/* Composer + Live Preview Grid */
+.composer-section {
+  margin-bottom: 48px;
+}
+
+.composer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.composer-panel {
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+}
+
+.field label span.hint {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.input:focus,
+.textarea:focus {
+  box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.35);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Card Style Selector */
+.style-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.style-pill {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-bg);
+  padding: 8px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+
+.style-pill.active {
+  background: var(--marigold);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Sticker Tray */
+.sticker-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.sticker-filter-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-tab {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-bg);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-tab.active {
+  background: var(--ink);
+  color: #fffdf8;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  background: var(--paper-bg);
+  border: 2px dashed rgba(30, 27, 24, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.sticker-choice {
+  position: relative;
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.sticker-choice svg {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+}
+
+.sticker-choice span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.sticker-choice:hover {
+  transform: scale(1.08) rotate(-3deg);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.sticker-choice.selected {
+  border-color: var(--alta-red);
+  background: #fff3ef;
+  box-shadow: 2px 2px 0 var(--alta-red);
+}
+
+/* Visibility Checkbox */
+.visibility-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f5efe1;
+  border: 1.5px solid rgba(30, 27, 24, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+
+.visibility-box input {
+  margin-top: 3px;
+  accent-color: var(--alta-red);
+  width: 17px;
+  height: 17px;
+}
+
+.form-status {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 22px;
+}
+
+.form-status.is-success {
+  color: var(--sage);
+}
+
+.form-status.is-error {
+  color: var(--alta-red);
+}
+
+/* Live Preview Wrapper */
+.preview-sticky {
+  position: sticky;
+  top: 78px;
+}
+
+.preview-caption {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Scrapbook Memory Cards (4 Signature Variants)
+   ========================================================================== */
+.memory-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 20px 18px 18px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  break-inside: avoid;
+}
+
+.memory-card:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 6px 8px 0 rgba(30, 27, 24, 0.22);
+  z-index: 3;
+}
+
+/* Masking Tape Top */
+.card-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 20px;
+  background: var(--tape);
+  border-left: 1px dashed rgba(30, 27, 24, 0.2);
+  border-right: 1px dashed rgba(30, 27, 24, 0.2);
+}
+
+/* Variant 1: Polaroid */
+.memory-card.style-polaroid {
+  background: #fffdf9;
+  padding-bottom: 22px;
+}
+
+/* Variant 2: Sheet Music */
+.memory-card.style-sheet-music {
+  background-color: #fffbf0;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 23px,
+    rgba(44, 62, 115, 0.11) 23px,
+    rgba(44, 62, 115, 0.11) 24px
+  );
+}
+
+/* Variant 3: Dance Parchment */
+.memory-card.style-dance-parchment {
+  background: #fdf3ea;
+  border-color: var(--alta-red);
+  box-shadow: 4px 5px 0 rgba(200, 62, 43, 0.22);
+}
+
+.memory-card.style-dance-parchment .card-tape {
+  background: rgba(200, 62, 43, 0.26);
+}
+
+/* Variant 4: Film Slate */
+.memory-card.style-film-slate {
+  background: #232226;
+  color: #fbf6ec;
+  border-color: #1e1b18;
+}
+
+.memory-card.style-film-slate::before {
+  content: '';
+  display: block;
+  height: 10px;
+  margin: -20px -18px 14px;
+  border-radius: 12px 12px 0 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    #fbf6ec 0 10px,
+    #1e1b18 10px 20px
+  );
+  border-bottom: 2px solid #1e1b18;
+}
+
+.memory-card.style-film-slate .card-tape {
+  display: none;
+}
+
+.memory-card.style-film-slate .card-relation,
+.memory-card.style-film-slate .card-date {
+  color: #d7cec0;
+}
+
+.card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-style-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  opacity: 0.78;
+}
+
+.card-theme-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-theme-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.card-theme-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.card-message {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1.5px dashed rgba(128, 118, 106, 0.35);
+  padding-top: 10px;
+}
+
+.card-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-author {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.card-relation {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.card-star-badge {
+  font-size: 0.95rem;
+}
+
+.upvote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-bg);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 1.5px 2px 0 var(--ink);
+  transition: transform 0.12s ease, background-color 0.14s ease, box-shadow 0.12s ease;
+}
+
+.upvote-btn:hover:not(.is-preview) {
+  transform: translateY(-1px);
+  background: #fff2cf;
+  box-shadow: 2.5px 3px 0 var(--ink);
+}
+
+.upvote-btn.is-upvoted {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.upvote-btn.is-preview {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.memory-card.style-film-slate .upvote-btn {
+  background: #36343a;
+  color: #fbf6ec;
+  border-color: #fbf6ec;
+  box-shadow: 1.5px 2px 0 rgba(251, 246, 236, 0.45);
+}
+
+.memory-card.style-film-slate .upvote-btn.is-upvoted {
+  background: var(--marigold);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Wall Filter Bar & Grid */
+.wall-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  color: #fffdf8;
+}
+
+.search-input {
+  max-width: 260px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  background: var(--paper-card);
+}
+
+.scrapbook-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.scrapbook-wall .memory-card:nth-child(3n + 1) {
+  transform: rotate(-1.1deg);
+}
+.scrapbook-wall .memory-card:nth-child(3n + 2) {
+  transform: rotate(0.9deg);
+}
+.scrapbook-wall .memory-card:nth-child(3n) {
+  transform: rotate(-0.5deg);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 46px 20px;
+  background: var(--paper-card);
+  border: 2px dashed rgba(30, 27, 24, 0.3);
+  border-radius: 16px;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Clippy Companion Floating Dock
+   ========================================================================== */
+.clippy-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 315px;
+}
+
+.clippy-bubble {
+  background: #fffef5;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 4px 5px 0 var(--ink);
+  position: relative;
+}
+
+.clippy-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  right: 34px;
+  width: 16px;
+  height: 16px;
+  background: #fffef5;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.clippy-dock.is-minimized .clippy-bubble {
+  display: none;
+}
+
+.clippy-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.clippy-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--alta-red);
+}
+
+.clippy-close {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.clippy-text {
+  font-size: 0.84rem;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+.clippy-switcher {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.clippy-switcher button[data-char] {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-bg);
+  border-radius: 8px;
+  padding: 3px 7px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.clippy-switcher button[data-char].active {
+  background: var(--marigold);
+}
+
+.clippy-tip-btn {
+  margin-left: auto;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clippy-avatar-btn {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: #fffdf8;
+  box-shadow: 3px 4px 0 var(--ink);
+  cursor: pointer;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease;
+}
+
+.clippy-avatar-btn:hover {
+  transform: scale(1.07);
+}
+
+.clippy-avatar-art {
+  width: 100%;
+  height: 100%;
+}
+
+.clippy-avatar-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Clippy animations */
+@keyframes clippyBounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px) rotate(-4deg); }
+  70% { transform: translateY(-3px) rotate(3deg); }
+}
+
+.clippy-avatar-btn.is-bouncing {
+  animation: clippyBounce 0.48s ease;
+}
+
+@keyframes clapperSnap {
+  0% { transform: rotate(-14deg); }
+  35% { transform: rotate(0deg); }
+  75% { transform: rotate(-16deg); }
+  100% { transform: rotate(-14deg); }
+}
+
+.clippy-avatar-btn.is-clapping .clappy-arm {
+  transform-origin: 22px 36px;
+  animation: clapperSnap 0.45s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0.7; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.clippy-bubble.pop-in {
+  animation: popIn 0.2s ease;
+}
+
+/* ==========================================================================
+   Backstage / Porishee Admin View
+   ========================================================================== */
+.backstage-gate {
+  max-width: 440px;
+  margin: 48px auto;
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 6px 7px 0 var(--ink);
+  text-align: center;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 rgba(30, 27, 24, 0.14);
+}
+
+.stat-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.stat-card span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.backstage-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.card-admin-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(128, 118, 106, 0.35);
+}
+
+.status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+}
+
+.status-chip.is-public {
+  background: #d8efe2;
+  color: #16442c;
+}
+
+.status-chip.is-private {
+  background: #fce3df;
+  color: #7b1e12;
+}
+
+.status-chip.is-pending {
+  background: #fdf0cc;
+  color: #6b4b06;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 27, 24, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 80;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  max-width: 560px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Print Styles for Porishee's Keepsake Booklet */
+@media print {
+  .film-piano-trim,
+  .topbar,
+  .clippy-dock,
+  .backstage-actions-bar,
+  .wall-controls,
+  .card-admin-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .scrapbook-wall {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .memory-card {
+    transform: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-grid,
+  .composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-sticky {
+    position: static;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row,
+  .style-pills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sticker-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .clippy-dock {
+    right: 12px;
+    bottom: 12px;
+    max-width: 270px;
+  }
+}

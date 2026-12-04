@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porishee's Farewell Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="film-piano-trim" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-stamp">TAKE 01</span>
+        <span class="brand-title">Porishee's Farewell Sheet</span>
+      </a>
+      <nav class="nav-actions">
+        <span class="mode-pill" id="storageModePill">Checking sheet…</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Minimalistic Hero with Theme Stickers -->
+    <section class="hero hero-minimal">
+      <div class="hero-sticker-strip" id="heroStickerStrip" aria-label="Piano, Classical Dance, and Filmmaking stickers"></div>
+      <h1>Porishee's Farewell Sheet</h1>
+      <p class="hero-lead">
+        Write a memory for Porishee, read what classmates shared below, and upvote your favorites.
+      </p>
+    </section>
+
+    <!-- Composer + Live Preview -->
+    <section class="composer-section" id="sign-scrapbook">
+      <div class="composer-grid">
+        <form class="composer-panel" id="memoryForm">
+          <div class="field">
+            <label for="authorName">Your Name</label>
+            <input class="input" id="authorName" name="name" type="text" maxlength="80" placeholder="e.g., Ananya" required />
+          </div>
+
+          <div class="field">
+            <label for="memoryMessage">
+              Your Memory
+              <span class="hint" id="charCounter">0 / 1500</span>
+            </label>
+            <textarea
+              class="textarea"
+              id="memoryMessage"
+              name="message"
+              maxlength="1500"
+              placeholder="Share a class memory, inside joke, or wish for Porishee..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label>Card Theme</label>
+            <div class="style-pills" id="cardStylePicker">
+              <button type="button" class="style-pill active" data-style="polaroid">📷 Polaroid</button>
+              <button type="button" class="style-pill" data-style="sheet-music">🎹 Sheet Music</button>
+              <button type="button" class="style-pill" data-style="dance-parchment">🪷 Classical</button>
+              <button type="button" class="style-pill" data-style="film-slate">🎬 Film Slate</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitMemoryBtn" style="width:100%;">
+            Pin to Farewell Sheet
+          </button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <!-- Live Preview -->
+        <div class="preview-sticky">
+          <div class="preview-caption">
+            <span>PREVIEW</span>
+          </div>
+          <div id="livePreviewSlot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Scrapbook Wall -->
+    <section id="memory-wall">
+      <div class="section-head">
+        <div>
+          <h2>The Scrapbook Wall (<span id="wallCountBadge">0</span>)</h2>
+          <p>Upvote your favorite notes or click any card to read it up close.</p>
+        </div>
+      </div>
+
+      <div class="scrapbook-wall" id="scrapbookWall"></div>
+    </section>
+  </main>
+
+  <!-- Spotlight Modal -->
+  <div class="modal-backdrop" id="spotlightModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="spotlightModalContent"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

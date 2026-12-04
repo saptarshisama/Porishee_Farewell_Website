@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: porishee-farewell-sheet
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
