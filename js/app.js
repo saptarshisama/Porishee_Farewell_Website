@@ -47,12 +47,19 @@
     const motifSvg = THEME_MOTIFS[styleKey] || THEME_MOTIFS.polaroid;
     const upvotes = Number(memory.upvotes) || 0;
     const isUpvoted = !options.isPreview && Storage.hasUpvoted(memory.id);
+    const isMine = !options.isPreview && memory.voterKey && memory.voterKey === Storage.getVoterId();
 
+    const upvoteLabel = upvotes === 1 ? '1 upvote' : `${upvotes} upvotes`;
     const upvoteControl = options.isPreview
       ? `<span class="upvote-btn is-preview" aria-hidden="true">▲ <span>0</span></span>`
-      : `<button type="button" class="upvote-btn ${isUpvoted ? 'is-upvoted' : ''}" data-upvote-id="${escapeHtml(memory.id)}" aria-pressed="${isUpvoted}" title="${isUpvoted ? 'Remove upvote' : 'Upvote this memory'}">
+      : `<button type="button" class="upvote-btn ${isUpvoted ? 'is-upvoted' : ''}" data-upvote-id="${escapeHtml(memory.id)}" aria-pressed="${isUpvoted}" aria-label="${escapeHtml(upvoteLabel)}. ${isUpvoted ? 'Click to remove your upvote' : 'Click to upvote'}" title="${isUpvoted ? 'Remove upvote' : 'Upvote this memory'}">
           ▲ <span class="upvote-count">${upvotes}</span>
         </button>`;
+
+    // Names are not identity: the server appends "(2)", "(3)" so two
+    // classmates with the same name stay tellable apart.
+    const shownName = memory.displayName || memory.name || 'Classmate';
+    const youTag = isMine ? ` <span class="card-you-tag">you</span>` : '';
 
     return `
       <article class="memory-card ${styleClass}" data-id="${escapeHtml(memory.id || '')}" ${options.clickable ? 'tabindex="0" role="button"' : ''}>
@@ -67,7 +74,7 @@
         <p class="card-message">${escapeHtml(memory.message)}</p>
         <div class="card-footer">
           <div>
-            <div class="card-author">— ${escapeHtml(memory.name || 'Classmate')}</div>
+            <div class="card-author">— ${escapeHtml(shownName)}${youTag}</div>
           </div>
           <div class="card-footer-right">
             ${upvoteControl}
@@ -99,25 +106,53 @@
     );
   }
 
+  /**
+   * Update every on-screen copy of a memory's upvote control (wall card and,
+   * if open, the spotlight modal) without re-rendering the whole wall — a
+   * full re-render would tear down the modal mid-interaction.
+   */
+  function paintUpvoteState(id, upvotes, upvoted) {
+    const selector = `[data-upvote-id="${CSS.escape(id)}"]`;
+    document.querySelectorAll(selector).forEach(el => {
+      el.classList.toggle('is-upvoted', upvoted);
+      el.setAttribute('aria-pressed', String(upvoted));
+      el.title = upvoted ? 'Remove upvote' : 'Upvote this memory';
+      const span = el.querySelector('.upvote-count');
+      if (span) span.textContent = String(upvotes);
+    });
+  }
+
   async function handleUpvoteClick(btn, id) {
     if (btn.disabled) return;
     btn.disabled = true;
+    btn.classList.add('is-busy');
     try {
       const res = await Storage.toggleUpvote(id);
       const mem = state.memories.find(m => m.id === id);
       if (mem) mem.upvotes = res.upvotes;
-      renderWall();
-      const modalBtn = document.querySelector(`#spotlightModalContent [data-upvote-id="${CSS.escape(id)}"]`);
-      if (modalBtn) {
-        modalBtn.classList.toggle('is-upvoted', res.upvoted);
-        const span = modalBtn.querySelector('.upvote-count');
-        if (span) span.textContent = String(res.upvotes);
-      }
+      // Server is authoritative on both count and whether this voter holds a vote.
+      paintUpvoteState(id, res.upvotes, res.upvoted);
     } catch (err) {
-      window.alert(err.message || 'Could not record upvote right now.');
+      showToast(err.message || 'Could not record upvote right now.', true);
     } finally {
       btn.disabled = false;
+      btn.classList.remove('is-busy');
     }
+  }
+
+  function showToast(message, isError) {
+    let el = document.getElementById('appToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'appToast';
+      el.className = 'app-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.toggle('is-error', Boolean(isError));
+    el.classList.add('visible');
+    window.clearTimeout(showToast._t);
+    showToast._t = window.setTimeout(() => el.classList.remove('visible'), 3200);
   }
 
   function bindUpvoteButtons(scopeEl) {
@@ -176,7 +211,7 @@
     });
   }
 
-  async function loadMemories() {
+  async function loadMemories(options = {}) {
     const pill = document.getElementById('storageModePill');
     try {
       const res = await Storage.fetchMemories();
@@ -189,11 +224,36 @@
       renderWall();
     } catch (err) {
       if (pill) pill.textContent = '⚠️ Sheet Connection Error';
+      // A failed background poll must not wipe memories already on screen.
+      if (options.silent && state.memories.length) return;
       const wall = document.getElementById('scrapbookWall');
       if (wall) {
         wall.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>${escapeHtml(err.message)}</p></div>`;
       }
     }
+  }
+
+  /**
+   * Refresh in the background so upvotes and new memories from other people
+   * show up without a manual reload. Skipped while the spotlight modal is open
+   * or the composer has unsaved text, so nothing is yanked out from under you.
+   */
+  function startAutoRefresh() {
+    window.setInterval(() => {
+      if (document.hidden) return;
+      const modalOpen = document.getElementById('spotlightModal').classList.contains('open');
+      if (modalOpen) return;
+      const typing =
+        document.getElementById('authorName').value.trim() ||
+        document.getElementById('memoryMessage').value.trim();
+      if (typing) return;
+      loadMemories({ silent: true });
+    }, 25000);
+
+    // Catch up immediately when the tab regains focus.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadMemories({ silent: true });
+    });
   }
 
   function bindEvents() {
@@ -278,5 +338,6 @@
     renderLivePreview();
     bindEvents();
     loadMemories();
+    startAutoRefresh();
   });
 })();

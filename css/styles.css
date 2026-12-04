@@ -1223,3 +1223,81 @@ body {
     max-width: 270px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Upvote busy state, "you" tag, and toast                             */
+/* ------------------------------------------------------------------ */
+
+.upvote-btn.is-busy {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+}
+
+.upvote-btn:disabled {
+  cursor: progress;
+}
+
+.upvote-btn:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+}
+
+/* Marks the cards written from this browser. */
+.card-you-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.memory-card.style-film-slate .card-you-tag {
+  border-color: #fbf6ec;
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 120;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 11px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--marigold);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.app-toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.app-toast.is-error {
+  background: #f7d4cd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast,
+  .upvote-btn {
+    transition: none;
+  }
+}
