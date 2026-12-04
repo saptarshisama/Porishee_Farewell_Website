@@ -126,9 +126,12 @@ function findRowIndexById_(sheet, targetId) {
 }
 
 /**
- * Tag duplicate display names so readers can tell two same-named classmates
- * apart. The first "Ananya" stays "Ananya"; the next becomes "Ananya (2)".
- * Ordering is by original submission order so a given person's label is stable.
+ * Classmates are asked for their full name, which is what normally keeps two
+ * same-first-name people apart ("Ananya Sharma" vs "Ananya Roy").
+ *
+ * This remains as a safety net for the case where two people submit the exact
+ * same full name: the first stays as typed, the next becomes "Ananya (2)".
+ * Ordering follows original submission order so a person's label is stable.
  */
 function addNameSuffixes_(memoriesOldestFirst) {
   const seen = {};

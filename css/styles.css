@@ -1301,3 +1301,24 @@ body {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Full-name field: helper text and live hint states                   */
+/* ------------------------------------------------------------------ */
+
+.field-help {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.field label span.hint.is-ok {
+  color: #2f7d4f;
+  font-weight: 700;
+}
+
+.field label span.hint.is-warn {
+  color: #a8601a;
+  font-weight: 700;
+}

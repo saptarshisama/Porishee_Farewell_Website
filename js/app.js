@@ -7,8 +7,22 @@
 
   const state = {
     memories: [],
-    cardStyle: 'polaroid'
+    cardStyle: 'polaroid',
+    nameWarningShown: false
   };
+
+  /**
+   * True when the name has at least two words of 2+ letters — enough to tell
+   * two classmates with the same first name apart. Deliberately lenient:
+   * it is a nudge, not a gate.
+   */
+  function looksLikeFullName(name) {
+    const parts = String(name || '')
+      .trim()
+      .split(/\s+/)
+      .filter(p => p.replace(/[^\p{L}]/gu, '').length >= 2);
+    return parts.length >= 2;
+  }
 
   const STYLE_LABELS = {
     polaroid: 'Polaroid',
@@ -82,6 +96,27 @@
         </div>
       </article>
     `;
+  }
+
+  /** Live feedback on the name field: neutral while empty, ✓ once full. */
+  function updateNameHint() {
+    const hint = document.getElementById('nameHint');
+    const input = document.getElementById('authorName');
+    if (!hint || !input) return;
+
+    const value = input.value.trim();
+    if (!value) {
+      hint.textContent = 'first & last';
+      hint.className = 'hint';
+      return;
+    }
+    if (looksLikeFullName(value)) {
+      hint.textContent = '✓ full name';
+      hint.className = 'hint is-ok';
+    } else {
+      hint.textContent = 'add last name';
+      hint.className = 'hint is-warn';
+    }
   }
 
   function renderLivePreview() {
@@ -275,6 +310,8 @@
       el.addEventListener('input', () => {
         if (el === msgInput) {
           counter.textContent = `${msgInput.value.length} / 1500`;
+        } else {
+          updateNameHint();
         }
         renderLivePreview();
       });
@@ -286,12 +323,25 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const name = nameInput.value.trim();
+      const name = nameInput.value.trim().replace(/\s+/g, ' ');
       const message = msgInput.value.trim();
 
       if (!name || !message) {
         statusEl.className = 'form-status is-error';
         statusEl.textContent = 'Please add both your name and a message.';
+        return;
+      }
+
+      // Ask once for a full name so same-named classmates stay distinguishable.
+      // Not a hard block — some people genuinely go by a single name.
+      if (!looksLikeFullName(name) && !state.nameWarningShown) {
+        state.nameWarningShown = true;
+        statusEl.className = 'form-status is-error';
+        statusEl.textContent =
+          'Please add your last name too (e.g., "Ananya Sharma") so Porishee knows who you are. Press again to post as "' +
+          name +
+          '".';
+        nameInput.focus();
         return;
       }
 
@@ -313,6 +363,9 @@
 
         form.reset();
         counter.textContent = '0 / 1500';
+        // Next classmate on this device should get the full-name nudge too.
+        state.nameWarningShown = false;
+        updateNameHint();
         renderLivePreview();
         await loadMemories();
       } catch (err) {

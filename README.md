@@ -39,7 +39,12 @@ Names are **not** identity. Two classmates can both be named "Ananya" and they a
 different people, so:
 
 - Every memory gets a unique `id` (timestamp + UUID fragment), independent of the name
-- Readers see duplicate names disambiguated as `Ananya` and `Ananya (2)`
+- **Classmates are asked for their full name**, which is what normally keeps two
+  same-first-name people apart ("Ananya Sharma" vs "Ananya Roy"). The form nudges
+  once if only one word is entered, but does not block it — some people genuinely
+  go by a single name.
+- As a safety net, two identical full names still render as `Ananya Sharma` and
+  `Ananya Sharma (2)`
 - Each browser gets a persistent random `voterId`, used for upvote attribution
 
 ### How upvotes persist

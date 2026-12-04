@@ -42,8 +42,24 @@
       <div class="composer-grid">
         <form class="composer-panel" id="memoryForm">
           <div class="field">
-            <label for="authorName">Your Name</label>
-            <input class="input" id="authorName" name="name" type="text" maxlength="80" placeholder="e.g., Ananya" required />
+            <label for="authorName">
+              Your Full Name
+              <span class="hint" id="nameHint">first &amp; last</span>
+            </label>
+            <input
+              class="input"
+              id="authorName"
+              name="name"
+              type="text"
+              maxlength="80"
+              placeholder="e.g., Ananya Sharma"
+              autocomplete="name"
+              aria-describedby="nameHelp"
+              required
+            />
+            <p class="field-help" id="nameHelp">
+              Please use your full name so Porishee knows exactly who wrote each note.
+            </p>
           </div>
 
           <div class="field">
